@@ -5,10 +5,13 @@ import com.governance.auditservice.model.AuditLog;
 import com.governance.auditservice.service.AuditLogService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.stereotype.Component;
 
 @Component
+@ConditionalOnBean(ConcurrentKafkaListenerContainerFactory.class)
 public class PolicyEventListener {
 
     private static final Logger log = LoggerFactory.getLogger(PolicyEventListener.class);

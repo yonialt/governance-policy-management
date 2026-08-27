@@ -2,10 +2,12 @@ package com.governance.governanceservice.event;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
+@ConditionalOnBean(KafkaTemplate.class)
 public class PolicyEventPublisher {
 
     private static final Logger log = LoggerFactory.getLogger(PolicyEventPublisher.class);
